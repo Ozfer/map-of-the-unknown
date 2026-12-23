@@ -36,7 +36,7 @@ svg text{font-family:"Alegreya Sans",sans-serif;fill:var(--ink)}
 #card h2{font-size:clamp(26px,3vw,34px);margin:6px 0 14px}
 #card h3{font-size:19px;color:var(--land);margin-top:16px}
 .meta{color:var(--soft)}.nav{display:flex;gap:8px;margin-top:20px}
-#card .nav #up{display:none}
+#card .nav #up,#card .nav #sail{display:none}
 .news{background:var(--land);color:#1b1e3d}.news .grid{margin-top:20px}.news a{color:inherit}
 .news h2,.all h2{font-size:32px}.news h3{font-size:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 32px;align-items:start}
@@ -58,7 +58,7 @@ svg text{font-family:"Alegreya Sans",sans-serif;fill:var(--ink)}
 #top header{order:1}#top .tools{order:2}#top #charted{order:3}#top .main{order:4}#top #legend{order:5;margin:22px 0 0}
 #card{border-top:1px solid var(--line);padding-top:16px;scroll-margin-top:8px}
 #map{scroll-margin-top:8px}
-#card .nav button{flex:1}#card .nav #up{display:block;flex:0 0 auto}
+.nav{flex-wrap:wrap}#card .nav button{flex:1 1 calc(50% - 4px)}#card .nav #up,#card .nav #sail{display:block}
 }
 @media(max-width:600px){
 .wrap{padding:20px 16px}
@@ -323,9 +323,10 @@ D.forEach(e=>{const g=$('#p'+e.i),vis=e===d||(det?hits.includes(e):!!e.m),dim=!v
 g.classList.toggle('on',e===d);g.classList.toggle('off',dim);g.classList.toggle('hide',!vis&&!dim)});
 $('#labs').innerHTML=D.filter(e=>e!==d&&LM.includes(e.s)&&(det?hits.includes(e):true)&&Math.hypot(e.x-d.x,e.y-d.y)>110).map(e=>lab(e)).join('')+lab(d,1);
 document.querySelectorAll('#all button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cur));
-$('#card').innerHTML=`<div class="meta">${F[d.f]}${d.w?', land sighted in 2026':''}</div><h2>${d.q}</h2><div class="meta">${Z[d.z]}</div><h3>What we know</h3><p>${d.k}</p><h3>What would settle it</h3><p>${d.n}</p><div class="nav"><button id="prev">Previous</button><button id="next">Next</button><button id="up" title="Back to the chart">&uarr;&nbsp;Chart</button></div>`;
+$('#card').innerHTML=`<div class="meta">${F[d.f]}${d.w?', land sighted in 2026':''}</div><h2>${d.q}</h2><div class="meta">${Z[d.z]}</div><h3>What we know</h3><p>${d.k}</p><h3>What would settle it</h3><p>${d.n}</p><div class="nav"><button id="prev">Previous</button><button id="next">Next</button><button id="up" title="Back to the chart">&uarr;&nbsp;Chart</button><button id="sail" class="go">Sail somewhere</button></div>`;
 $('#prev').onclick=()=>step(-1,'#prev');$('#next').onclick=()=>step(1,'#next');
-$('#up').onclick=()=>$('#map').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#up').onclick=()=>$('#map').scrollIntoView({block:'start'});
+$('#sail').onclick=()=>$('#random').click()}
 function step(n,id){if(!hits.length)return;const i=hits.indexOf(D[cur]);cur=hits[i<0?0:(i+n+hits.length)%hits.length].i;show();$(id).focus()}
 function filter(){const f=$('#field').value,b=$('#band').value,q=$('#q').value.trim().toLowerCase(),det=detail();
 hits=D.filter(d=>(f===''||d.f==f)&&(b===''||d.z==b)&&(d.s+' '+d.q+' '+d.k+' '+d.n).toLowerCase().includes(q));
@@ -338,7 +339,7 @@ $('#charted').textContent=hits.length?(det?`${marks} of ${D.length} questions ch
 $('#count').textContent=hits.length?`${hits.length} of ${D.length} ${hits.length===1?'question matches':'questions match'}. Open a field and choose one to see it on the map.`:'Nothing matches. Try a shorter word, or another field.';
 show()}
 $('#field').onchange=filter;$('#band').onchange=filter;$('#q').oninput=filter;
-const reveal=()=>{if(innerWidth<=820)$('#card').scrollIntoView({behavior:'smooth',block:'start'})};
+const reveal=()=>{if(innerWidth<=820)$('#card').scrollIntoView({block:'start'})};
 $('#random').onclick=()=>{const o=hits.filter(d=>d.i!==cur);if(o.length){cur=o[Math.floor(Math.random()*o.length)].i;show();reveal()}};
 $('#map').onclick=e=>{const b=$('#map').getBoundingClientRect(),x=(e.clientX-b.left)*1000/b.width,y=(e.clientY-b.top)*1000/b.height,det=detail();
 const pool=D.filter(d=>det?hits.includes(d):d.m);
