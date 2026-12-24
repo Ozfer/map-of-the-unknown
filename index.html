@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Map of the unknown</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310245a'/%3E%3Ccircle cx='16' cy='16' r='13.5' fill='%23173a7a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%231c5891'/%3E%3Ccircle cx='16' cy='16' r='8.6' fill='%231f7d9f'/%3E%3Ccircle cx='16' cy='16' r='6.3' fill='%2335a5ab'/%3E%3Cpath d='M16 11.3c2.9 0 4.8 1.9 4.8 4.6 0 2.9-2 4.8-4.9 4.8-2.8 0-4.7-2-4.7-4.7 0-2.8 1.9-4.7 4.8-4.7z' fill='%23ffd95c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#10245a">
 <meta name="description" content="An interactive sea chart of 191 open questions in science, mathematics, technology, society and history. The island in the middle is what we know; the farther a question sits from shore, the further it is from an answer.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -38,9 +40,10 @@ svg text{font-family:"Alegreya Sans",sans-serif;fill:var(--ink)}
 .meta{color:var(--soft)}.nav{display:flex;gap:8px;margin-top:20px}
 #card .nav #up,#card .nav #sail{display:none}
 .news{background:var(--land);color:#1b1e3d}.news .grid{margin-top:20px}.news a{color:inherit}
-.news h2,.all h2{font-size:32px}.news h3{font-size:22px}
+.news h2,.all h2,.moved h2{font-size:32px}.news h3{font-size:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 32px;align-items:start}
 .all h3{font-size:22px;margin-bottom:6px}
+.all{border-top:1px solid var(--line)}
 .all details{border-top:1px solid var(--line)}
 .all summary{font:700 22px/1.2 Alegreya,Georgia,serif;cursor:pointer;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .all summary::-webkit-details-marker{display:none}
@@ -74,7 +77,7 @@ button,input,select{font-size:15px;padding:8px 11px;min-height:42px}
 .lab{display:none}
 .on .lab{display:block;font-size:38px;stroke-width:9px}
 #card h2{font-size:27px}
-.news h2,.all h2{font-size:27px}
+.news h2,.all h2,.moved h2{font-size:27px}
 }
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:18px 0 0;font-size:15.5px}
 .links a,.linkbtn{color:var(--land)}
@@ -85,12 +88,19 @@ footer a{color:var(--land)}
 footer .byline{color:var(--soft);margin:14px 0 0}
 .propose{margin:18px 0 0}.propose a{color:var(--land)}
 .moved{border-top:1px solid var(--line)}
+.moved summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;cursor:pointer;list-style:none}
+.moved summary::-webkit-details-marker{display:none}
+.moved summary:hover,.moved details[open] summary{color:var(--land)}
+.moved .tally{color:var(--soft);font-size:15.5px;white-space:nowrap}
+.moved summary:hover .tally{color:inherit}
+.moved .tally::after{content:"";display:inline-block;vertical-align:middle;width:9px;height:9px;margin:0 0 2px 10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.moved details[open] .tally::after{transform:rotate(-135deg)}
 #moved{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px;margin-top:12px}
 .moved button{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 14px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;padding:11px 0;cursor:pointer}
 .moved button:hover{color:var(--land)}
 .moved .when{color:var(--soft);font-size:15px}
 .moved .where{display:block;color:var(--soft);font-size:15px}
-@media(max-width:600px){.moved button{grid-template-columns:minmax(0,1fr);gap:2px}.moved h2{font-size:27px}}
+@media(max-width:600px){.moved button{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style></head><body>
 <div class="wrap" id="top"><header><h1>Map of the unknown</h1>
 <p>The island is what we know. The farther a question lies from shore, the further we are from an answer. Ten fields, <b id="total"></b> open questions.</p></header>
@@ -105,9 +115,9 @@ footer .byline{color:var(--soft);margin:14px 0 0}
 <section class="news"><div class="wrap"><h2>Land sighted in 2026</h2>
 <p>Four of mathematics&rsquo; most famous problems had major claims this year, all produced with AI assistance. None has been independently verified, and none has been awarded the Millennium Prize &mdash; Clay&rsquo;s rules require two years in print before a prize can even be considered. Status as of 23 December 2026.</p>
 <div class="grid" id="news"></div></div></section>
-<section class="moved"><div class="wrap"><h2>What moved recently</h2>
-<p class="meta"><span id="movedn"></span> questions where something changed in the last two years, newest first. Pick one to see it on the chart.</p>
-<div id="moved"></div></div></section>
+<section class="moved"><div class="wrap"><details><summary><h2>What moved recently</h2><span class="tally"><span id="movedn"></span> questions</span></summary>
+<p class="meta">Where something changed in the last two years, newest first. Pick one to see it on the chart.</p>
+<div id="moved"></div></details></div></section>
 <section class="all"><div class="wrap"><h2>Every question on the map</h2><p class="meta" id="count" role="status"></p><div id="all"></div><p class="propose"><a href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=question&amp;title=Question%3A%20&amp;body=**The%20question**%20%E2%80%94%20one%20line%2C%20phrased%20as%20a%20question%0A%0A%0A**What%20we%20know**%0A%0A%0A**What%20would%20settle%20it**%0A%0A%0A**Field**%20%E2%80%94%20Cosmos%2C%20Matter%2C%20Earth%2C%20Life%2C%20Body%2C%20Mind%2C%20Machines%2C%20Society%2C%20Past%20or%20Numbers%0A%0A%0A**How%20far%20from%20shore**%20%E2%80%94%20shallows%2C%20shelf%2C%20open%20sea%20or%20the%20deep">Propose a question &rarr;</a></p></div></section>
 <footer><div class="wrap"><p>This is a starting chart, not a complete one: nobody can list everything we don&rsquo;t know. Distances from shore are a judgment, not a measurement, and experts would argue with some of them. Most entries were written from general knowledge and are summaries, not citations; the 2026 mathematics was checked in December 2026 against <a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems">Wikipedia&rsquo;s Millennium Prize page</a>, <a href="https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/">Quanta</a> and <a href="https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics">Wikipedia&rsquo;s list of unsolved problems</a>. Check a primary source before relying on anything here. A &ldquo;last movement&rdquo; date marks the most recent development this chart knows of, which is not always the most recent in the field.</p>
 <p class="byline">By <a href="https://github.com/Ozfer">Ozfer</a> &middot; <a href="https://github.com/Ozfer/map-of-the-unknown">source on GitHub</a> &middot; <a href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=question&amp;title=Question%3A%20&amp;body=**The%20question**%20%E2%80%94%20one%20line%2C%20phrased%20as%20a%20question%0A%0A%0A**What%20we%20know**%0A%0A%0A**What%20would%20settle%20it**%0A%0A%0A**Field**%20%E2%80%94%20Cosmos%2C%20Matter%2C%20Earth%2C%20Life%2C%20Body%2C%20Mind%2C%20Machines%2C%20Society%2C%20Past%20or%20Numbers%0A%0A%0A**How%20far%20from%20shore**%20%E2%80%94%20shallows%2C%20shelf%2C%20open%20sea%20or%20the%20deep">propose a question</a></p></div></footer>
