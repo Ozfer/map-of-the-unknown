@@ -17,7 +17,7 @@ further we are from an answer:
 | Open sea | rival ideas, no decisive test |
 | The deep | we may be asking it wrong |
 
-Pick a field to chart it in full, filter by distance from shore, search, or sail
+Pick a field to chart it in full, tick the distances you want to see, search, or sail
 somewhere at random. In the overview the chart shows only the 28 landmark questions,
 so the island stays readable; choosing a field reveals that wedge's full set.
 
@@ -26,6 +26,10 @@ claims in 2026. None had been independently verified as of 23 December 2026.
 
 ## Getting around
 
+- **The distance menu takes several at once.** Every band starts ticked. Untick
+  *The island* to put the settled questions away and keep the four bands of water,
+  or any other combination; *Show all distances* puts them back. An unticked band
+  leaves the chart completely, neighbours and landmarks included.
 - **The island holds the settled questions.** Continental drift, the double helix, the
   Higgs, Linear B, Fermat's last theorem and twenty-two others. They are what the
   island is made of, and they make the sea's edge mean something: it has moved.

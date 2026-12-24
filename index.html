@@ -38,6 +38,25 @@ input{flex:1 1 180px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0 0 18px;padding:0;color:var(--soft);font-size:15px}
 .legend li{display:flex;align-items:center;gap:7px}
 .legend i{width:14px;height:14px;border-radius:3px;flex:none}
+/* a select that holds checkboxes: same box as the field menu beside it */
+.drop{position:relative}
+.drop summary{display:flex;align-items:center;list-style:none;cursor:pointer;white-space:nowrap;
+font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:#0b1a45;color:var(--ink);
+padding:8px 25px 8px 13px;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f3fbfa' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.9 6 6.1 11 1.9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:11px 8px}
+.drop summary::-webkit-details-marker{display:none}
+.drop summary:hover,.drop[open] summary{border-color:var(--ink)}
+.drop .menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:max-content;max-width:min(300px,calc(100vw - 30px));
+padding:6px;border:1px solid var(--line);border-radius:8px;background:#0b1a45;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.band{display:flex;align-items:center;gap:9px;min-height:40px;padding:7px 10px;border-radius:5px;cursor:pointer;
+font-size:15.5px;color:var(--ink);-webkit-user-select:none;user-select:none}
+.band:hover{background:#15306b}
+.band input{width:16px;height:16px;flex:none;margin:0;cursor:pointer;accent-color:var(--land)}
+.band i{width:13px;height:13px;border-radius:3px;flex:none;transition:opacity .12s}
+.band input:not(:checked)~i{opacity:.25}
+.band input:not(:checked)~b{opacity:.55}
+.band b{font-weight:400}
+#allbands{width:100%;margin-top:4px;min-height:38px;padding:7px 10px;font-size:14.5px}
+#allbands:disabled{opacity:.35;cursor:default;border-color:var(--line)}
 .main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
 svg{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
 svg text{font-family:"Alegreya Sans",sans-serif;fill:var(--ink)}
@@ -86,6 +105,7 @@ header p{font-size:15.5px;margin-top:6px}
 .tools{gap:6px;margin:14px 0 10px}
 button,input,select,.btn{font-size:15px;padding:8px 11px;min-height:42px}
 .legend{font-size:14px;gap:8px 16px}
+.drop .menu{min-width:0;width:max-content;max-width:min(300px,calc(100vw - 30px))}
 /* the chart is the point: give it the full width of the screen */
 #map{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)}
 .field{font-size:36px}
@@ -134,7 +154,8 @@ footer .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 <p>The island is what we know: <b id="done"></b> questions we have answered. The farther a question lies from shore, the further we are from an answer. Ten fields, <b id="total"></b> of them still open.</p></header>
 <div class="tools"><button class="go" id="random">Sail somewhere</button>
 <select id="field" aria-label="Field"><option value="">All fields</option></select>
-<select id="band" aria-label="Distance from shore"><option value="">Any distance</option></select>
+<details class="drop" id="banddrop"><summary aria-label="Distance from shore"><span id="bandlabel">Any distance</span></summary>
+<div class="menu" id="bandmenu" role="group" aria-label="Distance from shore"></div></details>
 <input id="q" type="search" placeholder="Search the questions" aria-label="Search the questions"></div>
 <ol class="legend" id="legend"></ol>
 <p class="meta" id="charted" role="status" style="margin:-8px 0 16px"></p>
@@ -416,8 +437,14 @@ ${D.map(d=>`<g id="p${d.i}" tabindex="-1" role="button" aria-label="${d.q.replac
 $('#total').textContent=D.filter(d=>d.z>0).length;$('#done').textContent=D.filter(d=>!d.z).length;
 $('#field').firstElementChild.textContent=`All fields (${D.length})`;
 $('#field').innerHTML+=F.map((n,i)=>`<option value="${i}">${n} (${D.filter(d=>d.f===i).length})</option>`).join('');
-$('#band').innerHTML+=Z.map((z,i)=>`<option value="${i}">${z.split(':')[0]}</option>`).join('');
 $('#legend').innerHTML=Z.map((z,i)=>{const p=z.split(': ');return `<li><i style="background:${C[i]}"></i><b>${p[0]}</b>&nbsp;&mdash;&nbsp;${p[1]}</li>`}).join('');
+$('#bandmenu').innerHTML=Z.map((z,i)=>`<label class="band"><input type="checkbox" data-z="${i}" checked><i style="background:${C[i]}"></i><b>${z.split(':')[0]}</b></label>`).join('')
++'<button type="button" id="allbands">Show all distances</button>';
+// which distances are ticked; all five to start
+const BOX=[...document.querySelectorAll('#bandmenu input')];
+const bands=()=>BOX.filter(c=>c.checked).map(c=>+c.dataset.z);
+// the closed menu has to say what it is hiding
+function bandLabel(b){$('#bandlabel').textContent=b.length===Z.length?'Any distance':!b.length?'No distances':b.length===1?Z[b[0]].split(':')[0]:b.length+' distances'}
 $('#news').innerHTML=D.filter(d=>d.w).map(d=>`<div><h3>${d.s}</h3><p>${d.k}</p><p><b>Still needed:</b> ${d.n}</p></div>`).join('');
 $('#all').innerHTML=F.map((n,f)=>{const g=D.filter(d=>d.f===f);
 return `<details class="fg"><summary>${n} <span>${g.length}</span></summary><div class="qs">${g.map(d=>`<button data-i="${d.i}">${d.q}</button>`).join('')}</div></details>`}).join('');
@@ -434,17 +461,17 @@ function reshuffle(start){order=hits.slice();
 for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
 const i=start?order.indexOf(start):-1;if(i>0)[order[0],order[i]]=[order[i],order[0]];
 pos=0}
-const detail=()=>$('#field').value!==''||$('#band').value!==''||$('#q').value.trim()!=='';
+const detail=()=>$('#field').value!==''||bands().length<Z.length||$('#q').value.trim()!=='';
 const lab=(d,on)=>{const w=d.s.length*(on?12:10)/2+8,x=Math.max(w+20,Math.min(980-w,d.x)),
 up=d.y>500&&(!d.z||Math.hypot(d.x-500,d.y-500)>360),y=d.y+(up?(on?-32:-24):(on?44:30));
 return `<g class="${on?'on ':''}${d.z?'':'land'}"><text class="lab" text-anchor="middle" x="${x}" y="${y}">${d.s}</text></g>`};
 function show(){const d=D[cur],det=detail();
-const rel=d.r||[];
-D.forEach(e=>{const g=$('#p'+e.i),near=rel.includes(e),vis=e===d||near||(det?hits.includes(e):!!e.m),dim=!vis&&det&&!!e.m;
+const rel=d.r||[],B=bands(),shown=rel.filter(e=>B.includes(e.z)&&(!det||hits.includes(e)));
+D.forEach(e=>{const g=$('#p'+e.i),near=shown.includes(e),vis=e===d||near||(det?hits.includes(e):!!e.m),dim=!vis&&det&&!!e.m&&B.includes(e.z);
 g.classList.toggle('on',e===d);g.classList.toggle('off',dim);g.classList.toggle('hide',!vis&&!dim);
 g.setAttribute('tabindex',vis||dim?'0':'-1')});
-$('#chords').innerHTML=rel.map(e=>`<path class="chord" d="M${d.x.toFixed(1)} ${d.y.toFixed(1)}L${e.x.toFixed(1)} ${e.y.toFixed(1)}"/>`).join('');
-$('#labs').innerHTML=D.filter(e=>e!==d&&(LM.includes(e.s)||rel.includes(e))&&(det?hits.includes(e):true)&&Math.hypot(e.x-d.x,e.y-d.y)>110).map(e=>lab(e)).join('')+lab(d,1);
+$('#chords').innerHTML=shown.map(e=>`<path class="chord" d="M${d.x.toFixed(1)} ${d.y.toFixed(1)}L${e.x.toFixed(1)} ${e.y.toFixed(1)}"/>`).join('');
+$('#labs').innerHTML=D.filter(e=>e!==d&&(LM.includes(e.s)||shown.includes(e))&&B.includes(e.z)&&(det?hits.includes(e):true)&&Math.hypot(e.x-d.x,e.y-d.y)>110).map(e=>lab(e)).join('')+lab(d,1);
 document.querySelectorAll('#all button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cur));
 $('#card').innerHTML=`<div class="meta">${F[d.f]}${d.w?', land sighted in 2026':''}</div><h2>${d.q}</h2><div class="meta">${Z[d.z]}${d.t?` &middot; last movement ${when(d.t)}`:''}</div><h3>${d.z?'What we know':'The answer'}</h3><p>${d.k}</p><h3>${d.z?'What would settle it':'What settled it'}</h3><p>${d.n}</p>${rel.length?`<h3>See also</h3><p class="see">${rel.map(e=>`<button data-i="${e.i}">${e.s}</button>`).join('')}</p>`:''}<p class="links"><a href="${wikiUrl(d)}" target="_blank" rel="noopener">Wikipedia</a><button class="linkbtn" id="copy">Copy link to this question</button></p><div class="nav"><button id="prev" title="Back through the shuffled order">Previous</button><button id="next" title="A shuffled order, not the order of the list">Next</button><button id="up" title="Back to the chart">&uarr;&nbsp;Chart</button><button id="sail" class="go">Sail somewhere</button></div>`;
 $('#prev').onclick=()=>step(-1,'#prev');$('#next').onclick=()=>step(1,'#next');
@@ -472,8 +499,9 @@ $('#quiz').innerHTML=`<p class="qq">${qq.q}</p>
 <p>${qq.n}</p><div class="qopts"><button id="qnext" class="go">Another</button><button id="qsee">See it on the chart</button></div>${tally()}`;
 $('#qnext').onclick=ask;
 $('#qsee').onclick=()=>{cur=qq.i;show();$('#map').scrollIntoView({block:'start'})}}
-function filter(){const f=$('#field').value,b=$('#band').value,q=norm($('#q').value),det=detail();
-hits=D.filter(d=>(f===''||d.f==f)&&(b===''||d.z==b)&&d.ix.includes(q));
+function filter(){const f=$('#field').value,B=bands(),q=norm($('#q').value),det=detail();
+hits=D.filter(d=>(f===''||d.f==f)&&B.includes(d.z)&&d.ix.includes(q));
+bandLabel(B);$('#allbands').disabled=B.length===Z.length;
 if(hits.length&&!hits.includes(D[cur]))cur=hits[0].i;
 reshuffle(D[cur]);
 document.querySelectorAll('#all button').forEach(x=>{const on=hits.includes(D[x.dataset.i]);x.hidden=!on;x.style.display=on?'':'none'});
@@ -481,9 +509,14 @@ document.querySelectorAll('#all details').forEach(g=>{const any=!!g.querySelecto
 const marks=det?hits.length:D.filter(d=>d.m).length;
 const tap=innerWidth<=820?'Tap':'Click';
 $('#charted').textContent=hits.length?(det?`${marks} of ${D.length} questions charted. ${tap} a mark to read it.`:`${marks} landmarks charted. ${tap} one to read it, or choose a field to chart that field in full.`):'';
-$('#count').textContent=hits.length?`${hits.length} of ${D.length} ${hits.length===1?'question matches':'questions match'}. Open a field and choose one to see it on the map.`:'Nothing matches. Try a shorter word, or another field.';
+$('#count').textContent=hits.length?`${hits.length} of ${D.length} ${hits.length===1?'question matches':'questions match'}. Open a field and choose one to see it on the map.`:(B.length?'Nothing matches. Try a shorter word, or another field.':'No distances ticked. Choose at least one above.');
 show()}
-$('#field').onchange=filter;$('#band').onchange=filter;$('#q').oninput=filter;
+$('#field').onchange=filter;$('#q').oninput=filter;
+$('#bandmenu').addEventListener('change',filter);
+$('#allbands').onclick=()=>{BOX.forEach(c=>c.checked=true);filter()};
+// a menu that stays open until you look away, like the select it replaces
+addEventListener('click',e=>{const d=$('#banddrop');if(d.open&&!d.contains(e.target))d.open=false});
+$('#banddrop').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#banddrop').open=false;$('#banddrop').querySelector('summary').focus()}});
 const reveal=()=>{if(innerWidth<=820)$('#card').scrollIntoView({block:'start'})};
 $('#random').onclick=()=>{const o=hits.filter(d=>d.i!==cur);if(o.length){cur=o[Math.floor(Math.random()*o.length)].i;show();reveal()}};
 $('#map').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;
