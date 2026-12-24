@@ -31,7 +31,8 @@ claims in 2026. None had been independently verified as of 23 December 2026.
   against the Wikipedia API; the one question with no article of its own
   (cosmic magnetism) falls back to a search.
 - **What moved recently** lists the 29 questions where something changed in the last
-  two years, newest first. A dated question also shows its last movement on the card.
+  two years, newest first. It is collapsed by default; open it from the heading. A
+  dated question also shows its last movement on the card.
 - **Propose a question** opens a pre-filled GitHub issue.
 
 ## Running it
