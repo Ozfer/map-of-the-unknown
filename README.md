@@ -1,5 +1,7 @@
 # Map of the unknown
 
+By [Ozfer](https://github.com/Ozfer) &middot; [live chart](https://ozfer.github.io/map-of-the-unknown/)
+
 An interactive sea chart of **191 open questions** across ten fields: Cosmos, Matter,
 Earth, Life, Body, Mind, Machines, Society, Past and Numbers.
 
@@ -20,6 +22,18 @@ so the island stays readable; choosing a field reveals that wedge's full set.
 Red triangles mark the four Millennium Prize problems that had major AI-assisted
 claims in 2026. None had been independently verified as of 23 December 2026.
 
+## Getting around
+
+- **Every question has its own link.** Selecting one puts it in the address bar as
+  `#q=dark-matter`, so a single question can be shared or bookmarked. All 191 slugs
+  are unique.
+- **Every question links to Wikipedia.** The 191 article titles were each checked
+  against the Wikipedia API; the one question with no article of its own
+  (cosmic magnetism) falls back to a search.
+- **What moved recently** lists the 29 questions where something changed in the last
+  two years, newest first. A dated question also shows its last movement on the card.
+- **Propose a question** opens a pre-filled GitHub issue.
+
 ## Running it
 
 It is one self-contained `index.html` with no build step and no dependencies beyond
@@ -34,4 +48,6 @@ python3 -m http.server
 This is a starting chart, not a complete one — nobody can list everything we don't
 know. The distances from shore are a judgment, not a measurement, and experts would
 argue with some of them. Most entries are summaries written from general knowledge;
-check a primary source before relying on anything here.
+check a primary source before relying on anything here. A "last movement" date marks
+the most recent development this chart knows of, which is not always the most recent
+in the field.

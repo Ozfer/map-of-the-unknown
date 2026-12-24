@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Map of the unknown</title>
-<meta name="claude:search" content="An interactive sea chart of open questions in science, mathematics, technology, society and history. A small island in the middle is what we know; the farther a question sits from shore, the further it is from an answer. Pick a field to chart it in full, filter by depth, search, or sail somewhere at random. Teal and indigo depth bands with yellow land. Also: unsolved problems map, atlas of ignorance, sea of knowledge.">
+<meta name="description" content="An interactive sea chart of 191 open questions in science, mathematics, technology, society and history. The island in the middle is what we know; the farther a question sits from shore, the further it is from an answer.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--deep:#10245a;--ink:#f3fbfa;--land:#ffd95c;--flag:#ff7a66;--soft:#c3dfe6;--line:#ffffff38}
@@ -76,6 +76,21 @@ button,input,select{font-size:15px;padding:8px 11px;min-height:42px}
 #card h2{font-size:27px}
 .news h2,.all h2{font-size:27px}
 }
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:18px 0 0;font-size:15.5px}
+.links a,.linkbtn{color:var(--land)}
+.links a[href^="http"]::after{content:"\2009\2197"}
+.linkbtn{background:none;border:0;padding:0;min-height:0;font:inherit;color:var(--land);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.linkbtn:hover,.links a:hover{color:var(--ink)}
+footer a{color:var(--land)}
+footer .byline{color:var(--soft);margin:14px 0 0}
+.propose{margin:18px 0 0}.propose a{color:var(--land)}
+.moved{border-top:1px solid var(--line)}
+#moved{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px;margin-top:12px}
+.moved button{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 14px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;padding:11px 0;cursor:pointer}
+.moved button:hover{color:var(--land)}
+.moved .when{color:var(--soft);font-size:15px}
+.moved .where{display:block;color:var(--soft);font-size:15px}
+@media(max-width:600px){.moved button{grid-template-columns:minmax(0,1fr);gap:2px}.moved h2{font-size:27px}}
 </style></head><body>
 <div class="wrap" id="top"><header><h1>Map of the unknown</h1>
 <p>The island is what we know. The farther a question lies from shore, the further we are from an answer. Ten fields, <b id="total"></b> open questions.</p></header>
@@ -90,12 +105,26 @@ button,input,select{font-size:15px;padding:8px 11px;min-height:42px}
 <section class="news"><div class="wrap"><h2>Land sighted in 2026</h2>
 <p>Four of mathematics&rsquo; most famous problems had major claims this year, all produced with AI assistance. None has been independently verified, and none has been awarded the Millennium Prize &mdash; Clay&rsquo;s rules require two years in print before a prize can even be considered. Status as of 23 December 2026.</p>
 <div class="grid" id="news"></div></div></section>
-<section class="all"><div class="wrap"><h2>Every question on the map</h2><p class="meta" id="count" role="status"></p><div id="all"></div></div></section>
-<footer><div class="wrap"><p>This is a starting chart, not a complete one: nobody can list everything we don&rsquo;t know. Distances from shore are Claude&rsquo;s judgment, not a measurement, and experts would argue with some of them. Most entries were written from general knowledge and are summaries, not citations; the 2026 mathematics was checked in December 2026 against <a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems">Wikipedia&rsquo;s Millennium Prize page</a>, <a href="https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/">Quanta</a> and <a href="https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics">Wikipedia&rsquo;s list of unsolved problems</a>. Check a primary source before relying on anything here.</p></div></footer>
+<section class="moved"><div class="wrap"><h2>What moved recently</h2>
+<p class="meta"><span id="movedn"></span> questions where something changed in the last two years, newest first. Pick one to see it on the chart.</p>
+<div id="moved"></div></div></section>
+<section class="all"><div class="wrap"><h2>Every question on the map</h2><p class="meta" id="count" role="status"></p><div id="all"></div><p class="propose"><a href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=question&amp;title=Question%3A%20&amp;body=**The%20question**%20%E2%80%94%20one%20line%2C%20phrased%20as%20a%20question%0A%0A%0A**What%20we%20know**%0A%0A%0A**What%20would%20settle%20it**%0A%0A%0A**Field**%20%E2%80%94%20Cosmos%2C%20Matter%2C%20Earth%2C%20Life%2C%20Body%2C%20Mind%2C%20Machines%2C%20Society%2C%20Past%20or%20Numbers%0A%0A%0A**How%20far%20from%20shore**%20%E2%80%94%20shallows%2C%20shelf%2C%20open%20sea%20or%20the%20deep">Propose a question &rarr;</a></p></div></section>
+<footer><div class="wrap"><p>This is a starting chart, not a complete one: nobody can list everything we don&rsquo;t know. Distances from shore are a judgment, not a measurement, and experts would argue with some of them. Most entries were written from general knowledge and are summaries, not citations; the 2026 mathematics was checked in December 2026 against <a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems">Wikipedia&rsquo;s Millennium Prize page</a>, <a href="https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/">Quanta</a> and <a href="https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics">Wikipedia&rsquo;s list of unsolved problems</a>. Check a primary source before relying on anything here. A &ldquo;last movement&rdquo; date marks the most recent development this chart knows of, which is not always the most recent in the field.</p>
+<p class="byline">By <a href="https://github.com/Ozfer">Ozfer</a> &middot; <a href="https://github.com/Ozfer/map-of-the-unknown">source on GitHub</a> &middot; <a href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=question&amp;title=Question%3A%20&amp;body=**The%20question**%20%E2%80%94%20one%20line%2C%20phrased%20as%20a%20question%0A%0A%0A**What%20we%20know**%0A%0A%0A**What%20would%20settle%20it**%0A%0A%0A**Field**%20%E2%80%94%20Cosmos%2C%20Matter%2C%20Earth%2C%20Life%2C%20Body%2C%20Mind%2C%20Machines%2C%20Society%2C%20Past%20or%20Numbers%0A%0A%0A**How%20far%20from%20shore**%20%E2%80%94%20shallows%2C%20shelf%2C%20open%20sea%20or%20the%20deep">propose a question</a></p></div></footer>
 <script>{
 const F=['Cosmos','Matter','Earth','Life','Body','Mind','Machines','Society','Past','Numbers'];
 const Z=['','Shallows: we know how to find out','Shelf: good leads, missing evidence','Open sea: rival ideas, no decisive test','The deep: we may be asking it wrong'];
 const C=['','#35a5ab','#1f7d9f','#1c5891','#173a7a'];
+const ENT={rsquo:'\u2019',ndash:'\u2013',ouml:'o',amp:'&'};
+const txt=s=>s.replace(/&([a-z]+);/g,(m,e)=>ENT[e]||m);
+function slug(s){return txt(s).toLowerCase().replace(/[\u2019']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+const MONTH=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+const when=t=>{const[y,m]=t.split('-');return m?MONTH[+m]+' '+y:y};
+const wikiUrl=d=>d.u?'https://en.wikipedia.org/wiki/'+encodeURIComponent(d.u.replace(/ /g,'_')):'https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(txt(d.s));
+// Wikipedia article titles, in the same order as D. Every one was checked against the API;
+// the single blank falls back to a Wikipedia search, having no article of its own.
+const WIKI=["Dark matter","Dark energy","Hubble's law","Extraterrestrial life","Big Bang","Gravitational singularity","Baryon asymmetry","Ultimate fate of the universe","Cosmic inflation","Shape of the universe","Multiverse","Supermassive black hole","Fast radio burst","Ultra-high-energy cosmic ray","Stellar population","Solar corona","Neutron star","","Planet Nine","Quantum gravity","Measurement problem","Neutrino","High-temperature superconductivity","Proton decay","Fine-tuned universe","Arrow of time","Hierarchy problem","Cosmological constant problem","Black hole information paradox","Preon","Generation (particle physics)","Majorana fermion","Glass transition","Turbulence","Metallic hydrogen","Room-temperature superconductor","Island of stability","Muon g-2","Earthquake prediction","Seabed","Cloud feedback","Tipping points in the climate system","Plate tectonics","Origin of water on Earth","Deep biosphere","Earth's inner core","Large low-shear-velocity provinces","Geomagnetic reversal","Lightning","Ball lightning","Prediction of volcanic activity","Giant-impact hypothesis","Snowball Earth","Great Oxidation Event","Permian–Triassic extinction event","Monsoon","Permafrost carbon cycle","Abiogenesis","Eukaryote","Global biodiversity","Senescence","Magnetoreception","Evolution of sexual reproduction","Life","Cambrian explosion","Morphogenesis","Protein folding","Non-coding DNA","Peto's paradox","Flowering plant","Latitudinal gradients in species diversity","Viral evolution","Last universal common ancestor","Regeneration (biology)","Plant perception (physiology)","Periodical cicadas","Alzheimer's disease","Autoimmunity","Placebo","Maximum life span","Post-acute infection syndrome","Gut microbiota","Pain","Metastasis","Migraine","Blood type","Obesity","Hygiene hypothesis","Pre-eclampsia","SIDS","Fingerprint","Grandmother hypothesis","Epigenetic clock","Antimicrobial resistance","Hiccup","Hard problem of consciousness","Sleep","Dream","Engram (neuropsychology)","Theories of general anaesthetic action","Animal consciousness","Artificial consciousness","Major depressive disorder","Schizophrenia","Autism","Free will","Neuroscience of free will","Laughter","Psychology of music","Language acquisition","Intelligence","Childhood amnesia","Aphantasia","Brain-reading","Mechanistic interpretability","AI alignment","Statistical learning theory","Reasoning model","Neural scaling law","Quantum supremacy","Quantum error correction","Post-quantum cryptography","Fusion power","Lithium-ion battery","Direct air capture","Robot end effector","Brain–computer interface","Organ printing","Formal verification","Protein design","Self-driving car","Interstellar travel","Computational creativity","Economic growth","Economic forecasting","Inflation","Democratic backsliding","Sub-replacement fertility","Well-being","Economic inequality","Productivity paradox","Minimum wage","Crime drop","Digital media use and mental health","Economic bubble","Money","Sheepskin effect","Technological unemployment","Replication crisis","Moral realism","Intergenerational equity","Linear A","Indus script","Origin of language","Neanderthal extinction","Late Bronze Age collapse","Peopling of the Americas","Göbekli Tepe","Neolithic Revolution","Stonehenge","Indus Valley Civilisation","Voynich manuscript","Rongorongo","Sea Peoples","Late Pleistocene extinctions","Proto-Indo-European homeland","Classic Maya collapse","Fall of the Western Roman Empire","Recent African origin of modern humans","Easter Island","P versus NP problem","Collatz conjecture","Goldbach's conjecture","Twin prime","Perfect number","Hodge conjecture","Philosophy of mathematics","Continuum hypothesis","Abc conjecture","Normal number","Mersenne prime","Euler's constant","Ramsey's theorem","Hadwiger–Nelson problem","Busy beaver","Langlands program","Euler brick","Riemann hypothesis","Navier–Stokes existence and smoothness","Birch and Swinnerton-Dyer conjecture","Yang–Mills existence and mass gap"];
+const MOVED={"Riemann hypothesis":"2026-11","Birch&ndash;Swinnerton-Dyer":"2026-12","Yang&ndash;Mills":"2026-10","Navier&ndash;Stokes":"2026","Expansion rate":"2026","Mantle blobs":"2026","Dark energy":"2025","Muon wobble":"2025","Quantum advantage":"2025","Inside a model":"2025","Scaling":"2025","Reasoning":"2025","Fusion":"2025","Radio bursts":"2025","Planet Nine":"2025","First Americans":"2025","Indo-European":"2025","Indus script":"2025","Voynich":"2025","Machine minds":"2025","Fewer children":"2025","AI and work":"2025","Brain interfaces":"2025","Printed organs":"2025","Self-driving":"2025","Batteries":"2025","Neutrino mass":"2025","Neutrino&rsquo;s twin":"2025","Tipping points":"2025","Error correction":"2024","Designed proteins":"2024","Folding":"2024","Early giants":"2024","First stars":"2024","Alzheimer&rsquo;s":"2024","Long illness":"2024","Weight":"2024","Resistance":"2024","Neanderthals":"2024","Inner core":"2024","Permafrost":"2024","Clouds":"2024","Animal minds":"2024","Bad science":"2024","Phones and teenagers":"2024","Post-quantum":"2024","Heaviest element":"2024","Neutron star cores":"2024","Busy beaver":"2024","Warm superconductors":"2023","Superconductors":"2023","Colouring the plane":"2023","Ramsey numbers":"2023"};
 // field, distance 1-4, short label, question, what we know, what would settle it, landmark, sighted 2026
 const D=[
 [0,3,'Dark matter','What is dark matter made of?','Its gravity shapes galaxies, and it appears to outweigh ordinary matter about five to one. Decades of increasingly sensitive detectors have caught nothing.','Catching a particle in a detector, or a theory of gravity that explains every observation without one.',1],
@@ -285,11 +314,11 @@ const D=[
 [9,2,'Busy beaver','What is the longest a tiny program can run before stopping?','For five-state machines the answer was pinned down in 2024 at 47,176,870 steps, by a crowd of volunteers. For six states it is already beyond astronomical.','Six is probably unreachable: the answer depends on unsolved problems in number theory.'],
 [9,3,'Langlands','Is there one grand bridge between algebra and analysis?','A web of conjectures linking number theory, geometry and symmetry. A major piece, the geometric version, was proved across 800 pages in 2024.','Decades more work. It is a programme, not a single statement.'],
 [9,3,'Perfect cuboid','Is there a brick with all whole-number diagonals?','A box whose sides, face diagonals and long diagonal are all whole numbers. None has been found below enormous bounds, and none ruled out.','A proof, or an example.'],
-[9,1,'Riemann hypothesis','Do the primes follow the pattern Riemann predicted?','A computer-checked proof of a more general result was posted on 20 November 2026 by Levent Alp&ouml;ge, working with a Claude model. Every machine check passes.','Human understanding. The formal proof runs to millions of lines, and the audit is still under way.',1,1],
+[9,1,'Riemann hypothesis','Do the primes follow the pattern Riemann predicted?','A computer-checked proof of a more general result was posted on 20 November 2026 by Levent Alp&ouml;ge, working with an AI model. Every machine check passes.','Human understanding. The formal proof runs to millions of lines, and the audit is still under way.',1,1],
 [9,1,'Navier&ndash;Stokes','Can the equations of fluid flow break down?','OpenAI published a 166-page paper and a machine-checkable proof in September 2026, followed by a separate claim from other researchers in November.','Independent checking. As of December 2026 none had been confirmed, and Clay still lists the problem as open.',1,1],
 [9,1,'Birch&ndash;Swinnerton-Dyer','Can one function reveal how many solutions a curve has?','A claimed proof of the rank part appeared on 19 December 2026: an 896-page manuscript with roughly 2.1 million lines of machine-checkable proof.','Peer review, and confirmation that it covers the full prize problem rather than part of it.',1,1],
 [9,2,'Yang&ndash;Mills','Why can&rsquo;t the strong force&rsquo;s carriers be massless?','A machine-generated proof of the first half, that the theory exists at all, was announced in October 2026 and reported as independently verified.','The second half, the mass gap, which is the part physicists actually care about.',1,1]
-].map((d,i)=>({i,f:d[0],z:d[1],s:d[2],q:d[3],k:d[4],n:d[5],m:d[6],w:d[7]}));
+].map((d,i)=>({i,f:d[0],z:d[1],s:d[2],q:d[3],k:d[4],n:d[5],m:d[6],w:d[7],u:WIKI[i],t:MOVED[d[2]]||'',g:slug(d[2])}));
 const $=s=>document.querySelector(s),R=[0,236,300,364,424],SEC=360/F.length,RAD=Math.PI/180;
 const pt=(r,a)=>[500+r*Math.cos(a),500+r*Math.sin(a)];
 // give every question a berth inside its field's wedge, spread along the depth band it belongs to
@@ -313,6 +342,11 @@ $('#legend').innerHTML=Z.slice(1).map((z,i)=>{const p=z.split(': ');return `<li>
 $('#news').innerHTML=D.filter(d=>d.w).map(d=>`<div><h3>${d.s}</h3><p>${d.k}</p><p><b>Still needed:</b> ${d.n}</p></div>`).join('');
 $('#all').innerHTML=F.map((n,f)=>{const g=D.filter(d=>d.f===f);
 return `<details class="fg"><summary>${n} <span>${g.length}</span></summary><div class="qs">${g.map(d=>`<button data-i="${d.i}">${d.q}</button>`).join('')}</div></details>`}).join('');
+const RECENT=D.filter(d=>d.t>='2025').sort((a,b)=>b.t.localeCompare(a.t)||a.q.localeCompare(b.q));
+$('#movedn').textContent=RECENT.length;
+$('#moved').innerHTML=RECENT.map(d=>`<button data-i="${d.i}"><span class="when">${when(d.t)}</span><span class="what">${d.q}<span class="where">${F[d.f]}</span></span></button>`).join('');
+$('#moved').onclick=e=>{const b=e.target.closest('button');if(b)
+{cur=+b.dataset.i;show();$(innerWidth>820?'#map':'#card').scrollIntoView({block:'start'})}};
 let cur=D.findIndex(d=>d.s==='Consciousness'),hits=D;
 const detail=()=>$('#field').value!==''||$('#band').value!==''||$('#q').value.trim()!=='';
 const lab=(d,on)=>{const w=d.s.length*(on?12:10)/2+8,x=Math.max(w+20,Math.min(980-w,d.x)),
@@ -323,10 +357,13 @@ D.forEach(e=>{const g=$('#p'+e.i),vis=e===d||(det?hits.includes(e):!!e.m),dim=!v
 g.classList.toggle('on',e===d);g.classList.toggle('off',dim);g.classList.toggle('hide',!vis&&!dim)});
 $('#labs').innerHTML=D.filter(e=>e!==d&&LM.includes(e.s)&&(det?hits.includes(e):true)&&Math.hypot(e.x-d.x,e.y-d.y)>110).map(e=>lab(e)).join('')+lab(d,1);
 document.querySelectorAll('#all button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cur));
-$('#card').innerHTML=`<div class="meta">${F[d.f]}${d.w?', land sighted in 2026':''}</div><h2>${d.q}</h2><div class="meta">${Z[d.z]}</div><h3>What we know</h3><p>${d.k}</p><h3>What would settle it</h3><p>${d.n}</p><div class="nav"><button id="prev">Previous</button><button id="next">Next</button><button id="up" title="Back to the chart">&uarr;&nbsp;Chart</button><button id="sail" class="go">Sail somewhere</button></div>`;
+$('#card').innerHTML=`<div class="meta">${F[d.f]}${d.w?', land sighted in 2026':''}</div><h2>${d.q}</h2><div class="meta">${Z[d.z]}${d.t?` &middot; last movement ${when(d.t)}`:''}</div><h3>What we know</h3><p>${d.k}</p><h3>What would settle it</h3><p>${d.n}</p><p class="links"><a href="${wikiUrl(d)}" target="_blank" rel="noopener">Wikipedia</a><button class="linkbtn" id="copy">Copy link to this question</button></p><div class="nav"><button id="prev">Previous</button><button id="next">Next</button><button id="up" title="Back to the chart">&uarr;&nbsp;Chart</button><button id="sail" class="go">Sail somewhere</button></div>`;
 $('#prev').onclick=()=>step(-1,'#prev');$('#next').onclick=()=>step(1,'#next');
 $('#up').onclick=()=>$('#map').scrollIntoView({block:'start'});
-$('#sail').onclick=()=>$('#random').click()}
+$('#sail').onclick=()=>$('#random').click();
+$('#copy').onclick=e=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject())
+.then(()=>{e.target.textContent='Link copied'},()=>{prompt('Copy the link to this question:',u)})};
+const hash='#q='+d.g;if(location.hash!==hash)history.replaceState(null,'',hash)}
 function step(n,id){if(!hits.length)return;const i=hits.indexOf(D[cur]);cur=hits[i<0?0:(i+n+hits.length)%hits.length].i;show();$(id).focus()}
 function filter(){const f=$('#field').value,b=$('#band').value,q=$('#q').value.trim().toLowerCase(),det=detail();
 hits=D.filter(d=>(f===''||d.f==f)&&(b===''||d.z==b)&&(d.s+' '+d.q+' '+d.k+' '+d.n).toLowerCase().includes(q));
@@ -346,5 +383,9 @@ const pool=D.filter(d=>det?hits.includes(d):d.m);
 const n=pool.map(d=>[Math.hypot(d.x-x,d.y-y),d.i]).sort((a,b)=>a[0]-b[0])[0];
 if(n&&n[0]<(innerWidth<700?100:70)){cur=n[1];show();reveal()}};
 $('#all').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.i){cur=+b.dataset.i;show();$(innerWidth>820?'#map':'#card').scrollIntoView({block:'start'})}};
+const asked=(/^#q=(.+)$/.exec(location.hash)||[])[1];
+if(asked){const d=D.find(e=>e.g===decodeURIComponent(asked));if(d)cur=d.i}
 filter();
+addEventListener('hashchange',()=>{const a=(/^#q=(.+)$/.exec(location.hash)||[])[1];if(!a)return;
+const d=D.find(e=>e.g===decodeURIComponent(a));if(d&&d.i!==cur){cur=d.i;show();reveal()}});
 }</script></body></html>
