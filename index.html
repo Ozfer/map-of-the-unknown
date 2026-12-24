@@ -360,7 +360,14 @@ $('#movedn').textContent=RECENT.length;
 $('#moved').innerHTML=RECENT.map(d=>`<button data-i="${d.i}"><span class="when">${when(d.t)}</span><span class="what">${d.q}<span class="where">${F[d.f]}</span></span></button>`).join('');
 $('#moved').onclick=e=>{const b=e.target.closest('button');if(b)
 {cur=+b.dataset.i;show();$(innerWidth>820?'#map':'#card').scrollIntoView({block:'start'})}};
-let cur=D.findIndex(d=>d.s==='Consciousness'),hits=D;
+let cur=D.findIndex(d=>d.s==='Consciousness'),hits=D,order=[],pos=0;
+// Next and Previous walk a shuffled permutation of the matches rather than the list
+// order, so nothing repeats until the set runs out and Previous still goes back to
+// the question just seen.
+function reshuffle(start){order=hits.slice();
+for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+const i=start?order.indexOf(start):-1;if(i>0)[order[0],order[i]]=[order[i],order[0]];
+pos=0}
 const detail=()=>$('#field').value!==''||$('#band').value!==''||$('#q').value.trim()!=='';
 const lab=(d,on)=>{const w=d.s.length*(on?12:10)/2+8,x=Math.max(w+20,Math.min(980-w,d.x)),
 up=d.y>500&&Math.hypot(d.x-500,d.y-500)>360,y=d.y+(up?(on?-32:-24):(on?44:30));
@@ -370,17 +377,23 @@ D.forEach(e=>{const g=$('#p'+e.i),vis=e===d||(det?hits.includes(e):!!e.m),dim=!v
 g.classList.toggle('on',e===d);g.classList.toggle('off',dim);g.classList.toggle('hide',!vis&&!dim)});
 $('#labs').innerHTML=D.filter(e=>e!==d&&LM.includes(e.s)&&(det?hits.includes(e):true)&&Math.hypot(e.x-d.x,e.y-d.y)>110).map(e=>lab(e)).join('')+lab(d,1);
 document.querySelectorAll('#all button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cur));
-$('#card').innerHTML=`<div class="meta">${F[d.f]}${d.w?', land sighted in 2026':''}</div><h2>${d.q}</h2><div class="meta">${Z[d.z]}${d.t?` &middot; last movement ${when(d.t)}`:''}</div><h3>What we know</h3><p>${d.k}</p><h3>What would settle it</h3><p>${d.n}</p><p class="links"><a href="${wikiUrl(d)}" target="_blank" rel="noopener">Wikipedia</a><button class="linkbtn" id="copy">Copy link to this question</button></p><div class="nav"><button id="prev">Previous</button><button id="next">Next</button><button id="up" title="Back to the chart">&uarr;&nbsp;Chart</button><button id="sail" class="go">Sail somewhere</button></div>`;
+$('#card').innerHTML=`<div class="meta">${F[d.f]}${d.w?', land sighted in 2026':''}</div><h2>${d.q}</h2><div class="meta">${Z[d.z]}${d.t?` &middot; last movement ${when(d.t)}`:''}</div><h3>What we know</h3><p>${d.k}</p><h3>What would settle it</h3><p>${d.n}</p><p class="links"><a href="${wikiUrl(d)}" target="_blank" rel="noopener">Wikipedia</a><button class="linkbtn" id="copy">Copy link to this question</button></p><div class="nav"><button id="prev" title="Back through the shuffled order">Previous</button><button id="next" title="A shuffled order, not the order of the list">Next</button><button id="up" title="Back to the chart">&uarr;&nbsp;Chart</button><button id="sail" class="go">Sail somewhere</button></div>`;
 $('#prev').onclick=()=>step(-1,'#prev');$('#next').onclick=()=>step(1,'#next');
 $('#up').onclick=()=>$('#map').scrollIntoView({block:'start'});
 $('#sail').onclick=()=>$('#random').click();
 $('#copy').onclick=e=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject())
 .then(()=>{e.target.textContent='Link copied'},()=>{prompt('Copy the link to this question:',u)})};
 const hash='#q='+d.g;if(location.hash!==hash)history.replaceState(null,'',hash)}
-function step(n,id){if(!hits.length)return;const i=hits.indexOf(D[cur]);cur=hits[i<0?0:(i+n+hits.length)%hits.length].i;show();$(id).focus()}
+function step(n,id){if(!hits.length)return;const d=D[cur];
+if(order[pos]!==d)reshuffle(d);                           // arrived from the map, the index or a link
+let p=pos+n;
+if(p>=order.length){reshuffle(d);p=order.length>1?1:0}    // a fresh round, stepping off this one
+else if(p<0)p=order.length-1;                             // back past the start wraps to the end
+pos=p;cur=order[pos].i;show();$(id).focus()}
 function filter(){const f=$('#field').value,b=$('#band').value,q=$('#q').value.trim().toLowerCase(),det=detail();
 hits=D.filter(d=>(f===''||d.f==f)&&(b===''||d.z==b)&&(d.s+' '+d.q+' '+d.k+' '+d.n).toLowerCase().includes(q));
 if(hits.length&&!hits.includes(D[cur]))cur=hits[0].i;
+reshuffle(D[cur]);
 document.querySelectorAll('#all button').forEach(x=>{const on=hits.includes(D[x.dataset.i]);x.hidden=!on;x.style.display=on?'':'none'});
 document.querySelectorAll('#all details').forEach(g=>{const any=!!g.querySelector('button:not([hidden])');g.hidden=!any;g.open=any&&det});
 const marks=det?hits.length:D.filter(d=>d.m).length;

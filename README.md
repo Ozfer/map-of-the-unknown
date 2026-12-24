@@ -24,6 +24,10 @@ claims in 2026. None had been independently verified as of 23 December 2026.
 
 ## Getting around
 
+- **Next and Previous shuffle.** They walk a random permutation of whatever currently
+  matches, not the list order, so nothing comes up twice until the whole set has been
+  seen. Previous still goes back to the question just read, and jumping in from the
+  map, the index or a link starts a fresh round from there.
 - **Every question has its own link.** Selecting one puts it in the address bar as
   `#q=dark-matter`, so a single question can be shared or bookmarked. All 191 slugs
   are unique.
