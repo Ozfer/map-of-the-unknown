@@ -68,7 +68,7 @@ svg text{font-family:"Alegreya Sans",sans-serif;fill:var(--ink)}
 h1{font-size:30px}
 header p{font-size:15.5px;margin-top:6px}
 .tools{gap:6px;margin:14px 0 10px}
-button,input,select{font-size:15px;padding:8px 11px;min-height:42px}
+button,input,select,.btn{font-size:15px;padding:8px 11px;min-height:42px}
 .legend{font-size:14px;gap:8px 16px}
 /* the chart is the point: give it the full width of the screen */
 #map{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)}
@@ -86,7 +86,9 @@ button,input,select{font-size:15px;padding:8px 11px;min-height:42px}
 .linkbtn:hover,.links a:hover{color:var(--ink)}
 footer a{color:var(--land)}
 footer .byline{color:var(--soft);margin:14px 0 0}
-.propose{margin:18px 0 0}.propose a{color:var(--land)}
+footer .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#0b1a45;color:var(--ink);text-decoration:none;font-size:16px}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
 .moved{border-top:1px solid var(--line)}
 .moved summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;cursor:pointer;list-style:none}
 .moved summary::-webkit-details-marker{display:none}
@@ -118,9 +120,10 @@ footer .byline{color:var(--soft);margin:14px 0 0}
 <section class="moved"><div class="wrap"><details><summary><h2>What moved recently</h2><span class="tally"><span id="movedn"></span> questions</span></summary>
 <p class="meta">Where something changed in the last two years, newest first. Pick one to see it on the chart.</p>
 <div id="moved"></div></details></div></section>
-<section class="all"><div class="wrap"><h2>Every question on the map</h2><p class="meta" id="count" role="status"></p><div id="all"></div><p class="propose"><a href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=question&amp;title=Question%3A%20&amp;body=**The%20question**%20%E2%80%94%20one%20line%2C%20phrased%20as%20a%20question%0A%0A%0A**What%20we%20know**%0A%0A%0A**What%20would%20settle%20it**%0A%0A%0A**Field**%20%E2%80%94%20Cosmos%2C%20Matter%2C%20Earth%2C%20Life%2C%20Body%2C%20Mind%2C%20Machines%2C%20Society%2C%20Past%20or%20Numbers%0A%0A%0A**How%20far%20from%20shore**%20%E2%80%94%20shallows%2C%20shelf%2C%20open%20sea%20or%20the%20deep">Propose a question &rarr;</a></p></div></section>
+<section class="all"><div class="wrap"><h2>Every question on the map</h2><p class="meta" id="count" role="status"></p><div id="all"></div></div></section>
 <footer><div class="wrap"><p>This is a starting chart, not a complete one: nobody can list everything we don&rsquo;t know. Distances from shore are a judgment, not a measurement, and experts would argue with some of them. Most entries were written from general knowledge and are summaries, not citations; the 2026 mathematics was checked in December 2026 against <a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems">Wikipedia&rsquo;s Millennium Prize page</a>, <a href="https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/">Quanta</a> and <a href="https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics">Wikipedia&rsquo;s list of unsolved problems</a>. Check a primary source before relying on anything here. A &ldquo;last movement&rdquo; date marks the most recent development this chart knows of, which is not always the most recent in the field.</p>
-<p class="byline">By <a href="https://github.com/Ozfer">Ozfer</a> &middot; <a href="https://github.com/Ozfer/map-of-the-unknown">source on GitHub</a> &middot; <a href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=question&amp;title=Question%3A%20&amp;body=**The%20question**%20%E2%80%94%20one%20line%2C%20phrased%20as%20a%20question%0A%0A%0A**What%20we%20know**%0A%0A%0A**What%20would%20settle%20it**%0A%0A%0A**Field**%20%E2%80%94%20Cosmos%2C%20Matter%2C%20Earth%2C%20Life%2C%20Body%2C%20Mind%2C%20Machines%2C%20Society%2C%20Past%20or%20Numbers%0A%0A%0A**How%20far%20from%20shore**%20%E2%80%94%20shallows%2C%20shelf%2C%20open%20sea%20or%20the%20deep">propose a question</a></p></div></footer>
+<p class="byline">By <a href="https://github.com/Ozfer">Ozfer</a> &middot; <a href="https://github.com/Ozfer/map-of-the-unknown">source on GitHub</a></p>
+<p class="actions"><a class="btn" href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=question&amp;title=Question%3A%20&amp;body=**The%20question**%20%E2%80%94%20one%20line%2C%20phrased%20as%20a%20question%0A%0A%0A**What%20we%20know**%0A%0A%0A**What%20would%20settle%20it**%0A%0A%0A**Field**%20%E2%80%94%20Cosmos%2C%20Matter%2C%20Earth%2C%20Life%2C%20Body%2C%20Mind%2C%20Machines%2C%20Society%2C%20Past%20or%20Numbers%0A%0A%0A**How%20far%20from%20shore**%20%E2%80%94%20shallows%2C%20shelf%2C%20open%20sea%20or%20the%20deep">Propose a question</a><a class="btn bug" href="https://github.com/Ozfer/map-of-the-unknown/issues/new?labels=bug&amp;title=Bug%3A%20&amp;body=**What%20happened**%0A%0A%0A**What%20you%20expected**%0A%0A%0A**Where**">Report a bug</a></p></div></footer>
 <script>{
 const F=['Cosmos','Matter','Earth','Life','Body','Mind','Machines','Society','Past','Numbers'];
 const Z=['','Shallows: we know how to find out','Shelf: good leads, missing evidence','Open sea: rival ideas, no decisive test','The deep: we may be asking it wrong'];
@@ -393,6 +396,11 @@ const pool=D.filter(d=>det?hits.includes(d):d.m);
 const n=pool.map(d=>[Math.hypot(d.x-x,d.y-y),d.i]).sort((a,b)=>a[0]-b[0])[0];
 if(n&&n[0]<(innerWidth<700?100:70)){cur=n[1];show();reveal()}};
 $('#all').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.i){cur=+b.dataset.i;show();$(innerWidth>820?'#map':'#card').scrollIntoView({block:'start'})}};
+const bugBody=()=>['**What happened**','','','**What you expected**','','','---','',
+'Page: '+location.href,'Question: '+txt(D[cur].q),'Screen: '+innerWidth+'\u00d7'+innerHeight,
+'Browser: '+navigator.userAgent].join('\n');
+document.querySelectorAll('a.bug').forEach(a=>{const base=a.href.split('&body=')[0];
+a.addEventListener('click',()=>{a.href=base+'&body='+encodeURIComponent(bugBody())})});
 const asked=(/^#q=(.+)$/.exec(location.hash)||[])[1];
 if(asked){const d=D.find(e=>e.g===decodeURIComponent(asked));if(d)cur=d.i}
 filter();

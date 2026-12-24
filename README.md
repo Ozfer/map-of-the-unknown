@@ -33,7 +33,9 @@ claims in 2026. None had been independently verified as of 23 December 2026.
 - **What moved recently** lists the 29 questions where something changed in the last
   two years, newest first. It is collapsed by default; open it from the heading. A
   dated question also shows its last movement on the card.
-- **Propose a question** opens a pre-filled GitHub issue.
+- **Propose a question** and **Report a bug** in the footer each open a pre-filled
+  GitHub issue. The bug link works without scripting; with it, the report also carries
+  the page link, which question was open, the screen size and the browser.
 
 ## Running it
 
