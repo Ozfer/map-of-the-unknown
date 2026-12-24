@@ -3,13 +3,15 @@
 By [Ozfer](https://github.com/Ozfer) &middot; [live chart](https://ozfer.github.io/map-of-the-unknown/)
 
 An interactive sea chart of **191 open questions** across ten fields: Cosmos, Matter,
-Earth, Life, Body, Mind, Machines, Society, Past and Numbers.
+Earth, Life, Body, Mind, Machines, Society, Past and Numbers — plus **27 we have
+answered**, which sit on the island itself.
 
 The island in the middle is what we know. The farther a question lies from shore, the
 further we are from an answer:
 
 | Band | Meaning |
 | --- | --- |
+| The island | we worked these out |
 | Shallows | we know how to find out |
 | Shelf | good leads, missing evidence |
 | Open sea | rival ideas, no decisive test |
@@ -24,6 +26,14 @@ claims in 2026. None had been independently verified as of 23 December 2026.
 
 ## Getting around
 
+- **The island holds the settled questions.** Continental drift, the double helix, the
+  Higgs, Linear B, Fermat's last theorem and twenty-two others. They are what the
+  island is made of, and they make the sea's edge mean something: it has moved.
+- **See also.** Related questions are joined by a line across the chart and listed on
+  the card. The sectors keep neighbours apart — consciousness, anaesthesia and animal
+  minds are one question in three places — and the chords put them back together.
+- **Sound the depth.** A guessing game: given a question, say how far from an answer it
+  is, then see where the chart puts it and why.
 - **Next and Previous shuffle.** They walk a random permutation of whatever currently
   matches, not the list order, so nothing comes up twice until the whole set has been
   seen. Previous still goes back to the question just read, and jumping in from the
@@ -44,7 +54,8 @@ claims in 2026. None had been independently verified as of 23 December 2026.
 ## Running it
 
 It is one self-contained `index.html` with no build step and no dependencies beyond
-a Google Fonts stylesheet. Open the file, or serve the folder:
+a Google Fonts stylesheet. The only other files are `og.jpg`, the social preview card,
+and this README. Open the file, or serve the folder:
 
 ```
 python3 -m http.server
